@@ -1,0 +1,8 @@
+[test]
+root = "src"
+environment = "jsdom"
+restoreMocks = true
+
+[fmt]
+singleQuote = true
+printWidth = 100

@@ -4,7 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY . .
-RUN npm run build
+# The type check (bun check) runs in CI; this image only needs Node and Vite.
+RUN npx --no-install vite build
 
 # --- Runtime stage: unprivileged Nginx serving static files + API proxy ----
 FROM nginxinc/nginx-unprivileged:1.28-alpine@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
