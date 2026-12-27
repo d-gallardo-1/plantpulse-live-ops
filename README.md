@@ -230,6 +230,7 @@ python -m venv .venv
 ```bash
 cd frontend
 npm ci
+npm run lint     # needs Bun 1.5 or later, like the two commands below
 npm test         # search, API client, stream reconnection, alarm card
 npm run build    # type check + production build
 ```

@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "build:demo": "tsc --noEmit && vite build --mode demo --outDir dist-demo && node scripts/inline-demo.mjs",
+    "build": "bun check && vite build",
+    "build:demo": "bun check && vite build --mode demo --outDir dist-demo && node scripts/inline-demo.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "bun check",
+    "test": "bun test",
+    "lint": "bun lint --max-warnings 0"
   },
   "dependencies": {
     "lucide-react": "0.454.0",
@@ -26,10 +27,10 @@
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.3.0",
+    "bun-types": "1.5.0",
     "jsdom": "29.1.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.3.8",
-    "vitest": "4.1.12"
+    "vite": "8.3.8"
   }
 }
